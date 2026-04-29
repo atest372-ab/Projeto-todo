@@ -77,7 +77,7 @@ class TodoList extends Component
         $this->cancelEdit();
     }
 
-    public function toogleTask(Task $task)
+    public function toggleTask(Task $task)
     {
         // Validação de segurança simples
         if ($task->user_id !== Auth::id()) return;
@@ -85,6 +85,7 @@ class TodoList extends Component
         $task->update([
             'status' => $task->status === 'pending' ? 'completed' : 'pending'
         ]);
+        
         session()->flash('message', 'Estado da tarefa atualizado!');
     }
 
